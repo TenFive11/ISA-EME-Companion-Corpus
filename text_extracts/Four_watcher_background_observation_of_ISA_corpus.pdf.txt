@@ -1,0 +1,60 @@
+Four-watcher background observation of the ISA
+corpus
+ISA · J.E. Klein · 2026-07-06 · watcher_harness.py (self-tested), run over all outputs
+(136 files, 56,995 line-events)
+
+
+What this is
+Per request: the three project “watchers” — novelty-91d, pain/decoherence, brigade —
+run in parallel, freely as written (cores preserved, only a stream-adapter added), observing
+the ISA output corpus; plus a 4th confluence watcher that fires when ≥2 of the three agree
+near- simultaneously. Pure background observation — no steering, no claims about ISA
+mathematics. The stream is a deterministic per-line information-density feature (numeric-
+token count + digit-entropy + length).
+
+
+Watcher cores (adapted from project sources)
+   W1 novelty-91d — EWMA baseline + CUSUM drift with post-fire gate (the v9.0
+   collapse-gate that fixed anomaly over-firing). Design band 5–15%; observed 3.2%
+   across the corpus (slightly quiet — the corpus is highly self-similar structured
+   prose+numbers, as expected).
+
+   W2 pain/decoherence — surprise = D_KL(p‖p̂ )·Φ, recent-half vs older-half histogram
+   divergence times an integration proxy Φ = var/mean. 24 fires (0.04%) — a rare, high-
+   specificity signal.
+
+   W3 brigade (Living Manifold Observer) — discrete manifold curvature (2nd
+   difference) × log local volatility. 3 fires (0.005%) — the strictest watcher; only sharp
+   manifold kinks.
+
+   W4 confluence — ≥2 watchers active within ±3 events. 9 fires (0.016%); max
+   agreement 3/3.
+
+
+Observation (reported, not interpreted as ISA-mathematical
+signal)
+The confluence hotspots — where all three independent watchers converge — are
+concentrated on falsifier_ext.py, fluid_gradient.py, and falsifier_ext_results.json: the
+retired dead-end artifacts (the fluid solver proven degree-1-SoS-blind, and the falsifier’s
+raw numeric dumps). These files carry the most abrupt information-density transitions
+(dense numeric arrays adjacent to sparse prose), which is what curvature+divergence+drift
+jointly detect. The theorem/ledger documents, by contrast, are watcher-quiet: their
+information density is smooth and self-similar. Interpretation (bounded): the watchers are
+functioning as designed — flagging structural discontinuity, not mathematical importance.
+That the dead-ends light up and the proofs stay calm is a sanity check on the watchers
+(abrupt raw-data files should trigger curvature/anomaly detectors), not a statement about
+the ISA results. No confluence fire lands on a Level-I theorem document.
+
+
+Self-tests
+All four watchers pass planted-signal tests (W1 detects an injected spike; W4 reaches 3/3
+agreement on a synthetic burst). The harness is deterministic and re-runnable: python3
+watcher_harness.py .
+
+
+
+Status
+Instrument delivered and banked (watcher_harness.py, watcher_report.json). Background
+observation only; no ISA claim depends on it. The watchers can be re-pointed at any future
+output directory unchanged.
+

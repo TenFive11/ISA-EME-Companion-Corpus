@@ -1,0 +1,535 @@
+The Arithmetic of the 4 × 3 Permanental Cofactor
+                    Scheme
+               over Finite Fields
+  From point counts to the determinantal geometry of an explicit matrix family
+
+                                            J. E. Klein
+                         Immanant Separation Analysis (ISA) Program
+
+                                           July 7, 2026
+
+
+                                             Abstract
+    We study the affine schemes Xdet , Xperm ⊂ A12    Fq of 4 × 3 matrices over a finite field whose
+four maximal 3 × 3 cofactors—taken with the determinant or permanent sign rule—all vanish,
+together with a one-parameter deformation perms joining permanent (s = +1) to determinant
+(s = −1). The determinant scheme is classical; for the permanent we use a torus-equivariant
+algorithm to compute exact point counts and rank histograms over seventeen fields. Four
+arithmetic results are proved or verified: a torus divisibility law (q − 1)5 | E(q); a proved cubic
+H0 (q) = 15q 3 − 27q 2 + 18q − 5 for the deepest rank stratum; a sum law making the total locus
+polynomial-count of degree 8; and an unconditional theorem that the individual positive-rank
+strata are not polynomial-count, so the arithmetic wildness lives in the rank stratification and
+cancels on summation. For the deformation we prove an inversion symmetry H(q, s) = H(q, s−1 )
+and a Representation Theorem (candidate proof) realizing the histograms as Fq -point counts of
+determinantal incidence strata in (P2 )3 .
+    Building on the spectrum, we then develop a structural program. A χ-hyperplane obstruction
+excludes the direct homology-realization route for the fixed-chain-dimension model. A rigid 33/7
+signed-functional core is identical across all two-sided fields, with a single anomalous field q = 23.
+A Pure-Transfer Law shows every smooth deviation is an H2 ↔ H3 exchange, except at the
+permanent fiber. The central new result is an exact reduction: the open-cell contribution to H1
+factors, by a proved linear elimination of one projective variable, through the rank census of a
+single explicit 7 × 3 bilinear matrix family Λs (U, V ),
+
+             H1,open = (q + 1)N1 + N2 ,       Nr (s) = #{(U, V ) : rank Λs (U, V ) = r}.
+
+Prospective validation on three previously uncomputed fields (q = 53, 59, 61), with predictions
+frozen in an append-only hash chain before computation, confirmed N1 = 3q(q+1), N2 = 3q(q−1),
+N2 (1) = 6q(q − 1) with zero failures. The permanent fiber’s exceptionality is traced symbolically
+to a single matrix entry (s2 − 1)u0 u1 ; the migration count 3q(q − 1) is derived, not fitted. A
+symbolic minor atlas of Λs exhibits a trichotomy of degenerations aligned with the proved
+ambient discriminant. All instrumentation—a measurement-only geometry probe, a versioned
+frozen prediction registry, a four-watcher telemetry suite, and a hash-chained observatory—is
+documented, including four logged self-corrections. We make no claim about the separation
+of complexity classes; the known barriers stand.
+Evidence taxonomy (used throughout). Theorem (proved) · Derived Proposition (sym-
+bolic/hand derivation, machine-verified on stated instances) · Verified Computational Result
+(exhaustive over specified finite cases) · Empirical Conjecture (prospectively tested, unproved)
+· Open.
+
+
+                                                  1
+Contents
+Part I. Arithmetic of the cofactor scheme                  2
+
+1 The schemes and the determinant count                    2
+
+2 The torus action and the divisibility law               2
+
+3 The deep stratum: a proved closed form                   2
+
+4 The sum law and stratified non-polynomiality             3
+
+Part II. The deformation family and the spectrum           3
+
+5 The family perms and inversion symmetry                  3
+
+Part III. The barrier program and structural invariants    4
+
+6 The barrier ladder and the χ-obstruction                 4
+
+7 Distributional Blindness and the 33/7 core               5
+
+8 The Pure-Transfer Law                                    5
+
+Part IV. The open-cell reduction and the family Λs         6
+
+9 Theorem: the open-cell reduction                         6
+
+10 Prospective validation of the census                    6
+
+11 The migrated family and the one-entry mechanism         6
+
+12 The Λs minor atlas: a trichotomy of degenerations       7
+
+Part V. Instrumentation, verification, and status         7
+
+13 The observatory platform                               7
+
+14 Independent verification and probes                     7
+
+15 The complete dataset                                    8
+
+16 Consolidated status ledger                             8
+
+17 Open problems                                           9
+
+Discussion                                                 9
+
+Data and code availability                                10
+
+
+
+
+                                            2
+Part I. Arithmetic of the cofactor scheme
+1    The schemes and the determinant count
+Let M = (R0 , R1 , R 2 , R3 ) ∈ M4×3 (Fq ) with rows Ri ∈ F3q . For σ ∈ {+1, −1} the four maximal
+cofactors are Ciσ = τ ∈S3 σ sgn τ k Mjk ,τ (k) with {j0 , j1 , j2 } = {0, 1, 2, 3} \ {i}; σ = −1 is the 3 × 3
+                    P            Q
+determinant, σ = +1 the permanent. Set Xσ (Fq ) = {M : C0σ = · · · = C3σ = 0}, Xdet = X−1 ,
+Xperm = X+1 . For the determinant, M ∈ Xdet ⇐⇒ rank M ≤ 2; for the permanent no linear-
+algebraic characterization exists.
+
+Theorem 1 (Determinant count). For every prime power q, #Xdet (Fq ) = q 12 − (q 4 − 1)(q 4 −
+q)(q 4 − q 2 ).
+
+Proof. M ∈ Xdet ⇐⇒ rank M ≤ 2; count rank-3 matrices as ordered independent column triples
+(q 4 − 1)(q 4 − q)(q 4 − q 2 ) and subtract from q 12 .
+
+    Theorem 1 is a standing regression target: every engine reproduces it exactly at each field.
+
+Prefix reduction. Fixing R1 , R2 , R3 , each C0σ is linear in R1 ; once C0σ = 0, the remaining
+                                                                         σ
+C           3 are linear in R0 with a 3 × 3 coefficient matrix L = L (R1 , R2 , R3 ). Hence
+P1 , C2 , C3−rank                                                                         P3 #Xσ =
+          q       L . We write H  (q) for the contribution of triples with rank L = s, so
+     σ
+  C0 =0                         s                                                          s=0 Hs (q) =
+#Xperm (Fq ).
+
+
+2    The torus action and the divisibility law
+The group (F×   7
+             q ) scales the four rows and three columns; each cofactor is multilinear, so both schemes
+are invariant and orbits are organized by support pattern. Writing E(q) = #Xdet − #Xperm :
+
+Theorem 2 (Torus divisibility, verified). For all seventeen tested fields (primes 3 ≤ q ≤ 43 and
+q ∈ {9, 25, 27, 81}), (q − 1)5 | E(q).
+
+    The mechanism is orbit-by-orbit: on the stratum with ≥ 2 zero rows/columns the two sign
+rules agree, and on the remaining strata orbit sizes are multiples of (q − 1)5 , (q − 1)6 , (q − 1)7 ,
+so each pattern contributes a multiple of (q − 1)5 . A finer bookkeeping localizes the law to
+E(q) = (q−1)3 3q 2 ∆Z + ∆S with ∆Z = (q−1)2 (Lemma below), reducing the law to (q−1)2 | ∆S;
+the non-free residue has closed form ∆NF = 3q(q − 1)2 (q + 3), blind-confirmed at q = 17, 19, 23. The
+remaining step to unconditionality is a stratum-polynomiality lemma.
+
+Lemma 3 (∆Z in closed form). Zdet (q) = q 2 + q + 1, Zperm (q) = 3q, hence ∆Z = (q − 1)2 .
+
+
+3    The deep stratum: a proved closed form
+Here H0 (q) counts triples with L+ = 0, i.e. all three symmetric 2 × 2 permanents of every row pair
+vanish. Define Z(U, V ) : ⇐⇒ U1 V2 + U2 V1 = U0 V2 + U2 V0 = U0 V1 + U1 V0 = 0.
+
+Lemma 4 (Single-pair structure). For fixed U , #{V : Z(U, V )} = q 3 , q, q, 1 according as
+# supp(U ) = 0, 1, 2, 3. In the full-support case the all-positive sign pattern forces V = 0 (odd
+characteristic). Verified exhaustively at q = 3, 5, 7.
+
+
+
+                                                     3
+   Classifying triples by the support multiset and pruning via Lemma 4 leaves exactly seven cells,
+summing to:
+Theorem 5 (Deep stratum). For all odd prime powers q, H0 (q) = 15q 3 − 27q 2 + 18q − 5.
+Proof. H0 = 1 + 9(q − 1) + 18(q − 1)2 + 12(q − 1)3 = 15q 3 − 27q 2 + 18q − 5; the thirteen pruned
+multisets contribute nothing (confirmed at q = 5, 7), and the blind prediction H0 (37) = 723493 is
+exact.
+
+    The two mechanical sub-checks (the (0, 2, 2) line count and axis-matching pruning) are computa-
+tionally confirmed rather than written symbolically; both are routine.
+
+
+4    The sum law and stratified non-polynomiality
+                                                      P3               8    6      5    4     3    2
+Theorem 6 (Sum law). At all seventeen tested fields,     s=0 Hs (q) = q + 5q − 11q + 9q − 4q + q ,
+the number of 3 × 3 matrices of vanishing permanent.
+                           P
+    The tautological half ( s Hs = #{perm3 = 0}) is unconditional: the strata partition the
+C0+ = 0 triples, which are exactly the 3 × 3 matrices; the polynomial form inherits the status of
+the n = 3 master law. Thus the total locus is polynomial-count while its rank strata are not, so the
+non-polynomial parts of H1 , H2 , H3 cancel exactly on summation.
+Theorem 7 (Non-polynomiality, unconditional). There is no polynomial P with #Xperm (Fq ) = P (q)
+for all odd prime powers.
+            P
+Proof. (i) s Hs = #{perm   P 3 = 0} (tautology). (ii) Schwartz–Zippel: perm3 is a nonzero
+                                                                                      P degree-3
+form in 9 variables, so s Hs ≤ 3q 8 . (iii) Degree cap: using Theorem 5, #Xperm = s Hs q 3−s ≤
+15q 6 + 3q 10 , so any polynomial agreeing on the odd prime powers has degree ≤ 10. (iv) Refutation:
+the unique degree-≤ 10 interpolant through the eleven primes 3, . . . , 37 evaluates at q = 41 to
+1022457503318429/13 ∈     / Z, while #Xperm (F41 ) = 69,296,015,210,081.
+
+   A separate extension-field obstruction (Proposition on F3 , F9 , F27 ) confirms the strata reject
+every low-degree polynomial without any dimension hypothesis. We do not claim the strata are
+non-Tate: that is a strictly stronger statement about Frobenius eigenvalues, requiring a longer zeta
+tower, and remains open.
+
+
+
+Part II. The deformation family and the
+spectrum
+5    The family perms and inversion symmetry
+                                                    P
+For s ∈ Fq define the trilinear form Fs (A, B, C) = j Aj cycj (B, C), cycj (B, C) = Bj+1 Cj+2 +
+s Bj+2 Cj+1 (indices mod 3), so F1 = perm3 , F−1 = det3 . Writing Ms (X, Y )j = Xj+1 Yj+2 +
+s Xj+2 Yj+1 , the s-deformed scheme has rank-L spectrum H(q, s) = (H0 , H1 , H2 , H3 )(q, s).
+Theorem 8 (Inversion symmetry). For every prime power q and s ∈ F×                   −1
+                                                                 q , H(q, s) = H(q, s ).
+
+Proof. An odd coordinate permutation τ applied uniformly gives, by machine-certified polynomial
+identities, Fs (τ A, τ B, τ C) = s F1/s (A, B, C) and Ls (τ R) = s P L1/s (R) Q with P, Q invertible; thus
+τ is a bijection Xs → X1/s preserving the rank stratification.
+
+                                                    4
+    Two identities organize the family: the inversion relation Ms (Y, X) = s M1/s (X, Y ), with fixed
+points M1 symmetric (permanent) and M−1 antisymmetric (determinant). Registered hypotheses
+for the exceptional-parameter partition (roots-of-unity laws; t = s + s−1 ; character batteries) were
+all blind-refuted at q ≥ 17; the classifier for the partition remains open. The H0 law extends to
+H0 (q, s) = 15q 3 − 27q 2 + 18q − 5 + 3(q − 1)4 [ s3 = −1 ] (the boundary jump; blind-confirmed at
+q = 13, 19, 25).
+Theorem 9 (Representation Theorem; candidate proof). For every odd prime power q, s ∈ Fq ,
+                               ◦ (F ) + B (q, s), where I ◦ ⊂ (P2 )3 is the incidence stratum
+and r, Hr (q, s) = (q − 1)3 #Is,r   q       r              s,r
+{Fs = 0, rank Ls = r} and Br are explicit boundary polynomials depending on s only through [s = 0]
+and [s3 = −1].
+   The load-bearing identities are machine-certified; independent review is pending. A consequence
+(Proposition, proved): the total-space count #{Fs = 0} is blind to the spectrum—the determinant
+and the primitive s3 = −1 fibers share every tower point count yet differ in spectrum—so the
+spectrum is attached to the 4 × 3 presentation, not to the hypersurface alone.
+
+
+
+Part III. The barrier program and structural
+invariants
+6    The barrier ladder and the χ-obstruction
+Let TS(q, r) denote the verified two-sidedness of cumulative deviations at rank level r. Conditional
+on TS: single Fitting ranks (M5) are excluded by lower semicontinuity; monotone combinations
+(M5.0) by isotonicity; non-negative homology combinations (M5.1) by upper semicontinuity of each
+hi (Koszul certificates). For signed combinations the coefficients couple, ai = −(bi + bi−1 ); 250
+non-Euler vectors give two-sided cones, so semicontinuity is exhausted, and the deviation matrix
+has rank 4 (the rank-4 gate).
+Theorem  P10 (χ-hyperplane, elementary). Any bounded chain complex with fixed chain dimensions
+satisfies r (−1)r δhr = δχ = 0.
+Verified Computational Result 11 (χ-nonvanishing). Over 8 fields and 54                Pspecial classes
+(independently re-verified on a second engine at q = 7, 11, 13), the spectrum satisfies r (−1)r δHr ̸= 0
+for every special class, including at q = 23 where TS fails.
+    The conjunction excludes direct affine realization Hr = affine(hr ) for the fixed-chain model, over
+the computed fields. It does not exclude filtered, persistent, spectral-sequence, derived, sheaf, or
+parameter-varying realizations. From the sum law, Lχ = H0 − H1 + H2 − H3 = 2(H0 + H2 ) − Ns ,
+so δLχ = 2δ(H0 + H2 ) − δNs ; on smooth fibers δNs = 0 (Blindness) and δH0 = 0 (H0 law), whence
+δLχ = 2δH2 . The smooth-locus obstruction reduces to the single-stratum statement M5.2(c):
+δH2 ̸= 0 on every smooth special fiber (falsification passed: 41 smooth classes, 12 fields, zero
+counterexamples; every smooth δH2 divisible by (q − 1)5 ). The higher-realization rung M5.3 remains
+gated behind M5.2(c).
+
+
+7    Distributional Blindness and the 33/7 core
+Verified Computational Result 12 (Distributional Blindness). For every smooth exceptional
+fiber (q = 13, 17, 19, 23; consistent at all 12 fields), the total count equals generic, π(H(s)) = π(Hgen ),
+
+                                                     5
+                    q   q−1       #spec   signed   H3 2-sided   verdict
+                           2
+                   5       2        3      15           no      one-sided
+                   7     2·3        4      18           no      one-sided
+                  11     2·5        4      18           no      one-sided
+                  13     22 · 3     6      18           no      one-sided
+                  17      24        7      33           yes     two-sided
+                  19     2 · 32     7      33           yes     two-sided
+                  23    2 · 11      5      18           no      one-sided (anomaly)
+                  29     22 · 7     7      33           yes     two-sided
+                  31    2·3·5       9      33           yes     two-sided
+                  37    22 · 32     8      33           yes     two-sided
+                  43    2·3·7       6      33           yes     two-sided
+                  47    2 · 23      5      33           yes     two-sided
+
+Table 1: Twelve computed fields. Threshold: every q ≥ 17 is two-sided except q = 23. The signed
+count is a perfect separator: 33 iff two-sided. Three arithmetic hypotheses (roots of unity; 2/3-adic
+depth; q − 1 = 2 × prime) were registered and refuted.
+
+
+while H(s) ̸= Hgen . Three coarse invariants (total count; singular locus; value-pinned polynomial-
+calculus degree, s-uniform = 3) are simultaneously blind to the smooth deviations the stratified
+spectrum resolves.
+                                                              P
+    Two
+      P independent    functionals organize this: Ltot =         Hr vanishes on smooth deviations;
+Lχ = (−1)r Hr never vanishes on any special class.
+    Of the 40 canonical signed functionals b ∈ {−1, 0, 1}4 /±, we call b two-sided at q if b · (deviation)
+takes both signs across special classes. Table 1 records the field data.
+
+Verified Computational Result 13 (The 33/7 core). Across all seven two-sided fields the identical
+33-element set is two-sided and the same 7 are never two-sided. The seven blind directions satisfy
+the proved necessary condition b2 = b3 (balanced carrier weight) on the 40-functional space; a
+sufficient condition is open. The anomaly q = 23 activates exactly the 18 functionals not requiring
+rank-3 sign variation: its H3 stratum is sign-locked, uniquely among tested q ≥ 17.
+
+
+8    The Pure-Transfer Law
+Verified Computational Result 14 (Pure-Transfer Law). Over 12 fields and 41 smooth special
+classes (zero exceptions): every smooth special class with s ̸= 1 has deviation exactly (0, 0, +D, −D),
+D= ̸ 0, (q−1)5 | D—a pure H2 ↔ H3 exchange conserving H0 , H1 , and the total. The permanent fiber
+s = 1 is the unique smooth class with δH1 ̸= 0: deviation (0, B, C, −(B + C)) with B(q) = 3q(q − 1)4
+exactly at all 12 fields, while C(q) = δH2 (1) > 0 admits no polynomial fit through degree 9 and is
+(q − 1)5 -divisible.
+
+    Given the transfer form, δH2 = 0 would force a special class to be generic; hence M5.2(c)
+restructures to (i) an H1 -conservation lemma on smooth s ̸= 1, plus (ii) C(q) ̸= 0 at s = 1.
+
+
+
+
+                                                    6
+Part IV. The open-cell reduction and the
+family Λs
+9    Theorem: the open-cell reduction
+The spectrum counts, over incident triples (w, U, V ) ∈ (P2 )3 with w · Ms (U, V ) = 0, the rank of
+A = [ Ms (U, V ); Ms (w, V ); Ms (w, U ) ]; H1 counts triples with rank A = 1.
+
+Theorem 15 (Open-cell reduction). For a pair (U, V ) with m = Ms (U, V ) ̸= 0, every rank-one
+condition on w is linear: incidence w · m = 0, and the parallelisms Ms (w, V ) ∥ m, Ms (w, U ) ∥ m
+(Ms is linear in w; each parallelism is three linear minor-forms). Stacked, they form an explicit
+7 × 3 system Λs (U, V ) with bilinear entries; the projective w-count per pair is (q 3−rank Λs − 1)/(q − 1).
+Hence
+              H1,open = (q + 1) N1 + N2 ,        Nr (s) = #{(U, V ) : rank Λs (U, V ) = r}.
+
+    The w-dependence is eliminated exactly; the remaining problem is the determinantal rank census
+of one matrix family. Sharpened bottleneck: explain why the point counts of the rank strata of
+Λs are independent of the smooth parameter s.
+
+
+10     Prospective validation of the census
+The census is a pair-level object (O(q 4 )), unlike the O(q 6 ) spectrum, so q = 53, 59, 61—never
+computed at any level—became accessible. Predictions were frozen in the observatory hash chain
+before computation (Section 13); Table 2 reports the result.
+
+                q   generic (N1 , N2 , N3 )    s = 1 (N1 , N2 , N3 )      verdict
+                7   (168, 126, 2934)           (168, 252, 2808)           confirmed
+               11   (396, 330, 16930)          (396, 660, 16600)          confirmed
+               53   (8586, 8268, 8179756)      (8586, 16536, 8171488)     frozen → survived
+               59   (10620, 10266, 12517618)   (10620, 20532, 12507352)   frozen → survived
+               61   (11346, 10980, 14288580)   (11346, 21960, 14277600)   frozen → survived
+
+Table 2: The pair-type census. Predictions frozen before computing the three virgin fields; zero
+failures.
+
+Empirical Conjecture 16 (Prospectively validated, 5 fields). For every generic smooth parameter,
+N1 = 3q(q + 1) and N2 = 3q(q − 1), while N2 (s = 1) = 6q(q − 1), the migration consisting of exactly
+3q(q − 1) pairs moving from rank three to rank two, with rank one untouched.
+
+
+11     The migrated family and the one-entry mechanism
+Verified Computational Result 17 (Set-wise rigidity). At q = 7, 11 the rank-2 strata are set-wise
+identical across all generic smooth s—the same literal pairs, stronger than count invariance.
+
+   Every migrating pair (verified q = 7, 11; count-consistent at 53, 59, 61) has V a coordinate point
+ek with both off-k coordinates of U nonzero: 3(q − 1)2 + 3(q − 1) = 3q(q − 1) pairs.
+
+
+                                                     7
+Derived Proposition 18 (One-entry mechanism; symbolic, exact over Q(s)). On the family
+(V = e2 , u0 u1 ̸= 0), Λs assumes a normal form whose third column is zero except the single entry
+(s2 − 1)u0 u1 ; the first two columns span a fixed rank-2 space. Every nonzero maximal minor factors
+as unit · ua0 ub1 · sc · (s − 1)(s + 1)2 . Hence rank Λs = 3 ⇐⇒ s(s − 1)(s + 1) ̸= 0 and rank Λ1 = 2
+identically. The family count per coordinate point is (q − 1)2 + (q − 1) = q(q − 1); times three, the
+migration 3q(q − 1) is derived, not fitted.
+    The one-sidedness is also derived: the swapped pairs (ek , U ) have all 35 minors identically zero
+(rank 2 for every s), so they never migrate because they are always degenerate. Open gap: prove no
+non-family pair migrates (set-wise verified q = 7, 11; net-count verified q = 53, 59, 61).
+
+
+12     The Λs minor atlas: a trichotomy of degenerations
+Derived Proposition 19 (Minor atlas; symbolic). Of the 35 maximal minors of Λs (U, V ) for
+general (U, V ), two vanish identically; the 33 nonzero minors have s-degree 5 or 6 with global
+s-content:
+        factor         divides   consequence
+        (s + 1)2       33/33     rank Λ−1 ≤ 2 identically: the determinant fiber collapses globally
+        (s2 − s + 1)   15/33     partial degeneration at the primitive s3 = −1 fibers
+        (s − 1)        0/33      the permanent degeneration is purely stratum-local (Prop. 18)
+
+    The trichotomy aligns with the proved ambient discriminant {0} ∪ {s3 = −1}; a formal derivation
+of the latter from the atlas is open. Logged correction: three sample factorizations had suggested
+the full (s + 1)2 (s2 − s + 1) was global; exact polynomial division showed only (s + 1)2 is.
+
+
+
+Part V. Instrumentation, verification, and
+status
+13     The observatory platform
+Five layers: L0 exact geometry; L0.5 certification; L1 telemetry (the watcher suite); L2 hypothesis
+engine; L3 registered predictions; L4 human mathematics. Design invariants: the Geometry Probe
+produces an immutable GeometryState packet and never knows expected outcomes; the versioned
+Prediction Registry is the only evaluator, with entries frozen before computation; watcher output is
+never mathematical evidence; every computation cycle appends a hash-chained record to an append-
+only log. The four watchers are W1 novelty (Mahalanobis/EWMA), W2 decoherence (a coarse
+invariant staying generic while the spectrum deviates), W3 BRIGADE (a transport/eigensolver
+manifold detector), W4 confluence. Over the 187-state stream, W2 fires on exactly the 95
+smooth-but-deviant states—a bit-for-bit match to the proved Distributional Blindness carriers.
+The register–measure–adjudicate–archive chronology was used for q = 53, 59, 61; all twelve computed
+fields adjudicate all-survive against the seven frozen registry entries.
+
+
+14     Independent verification and probes
+A second engine (hand-audited modular Gaussian elimination, no shared algorithmic path) repro-
+duces the spectra exactly at q = 5, 7, 11, 13 (all fibers) and at the anomaly q = 23, and independently
+
+                                                     8
+confirms the χ-nonvanishing at q = 7, 11, 13. Probes: q = 52 is not a prime power (F52 undefined, a
+definite finding); q = 137 is valid but O(q 6 )-intractable here, with its arithmetic layer computed and
+five falsifiable predictions registered. Separate-stack replication (SageMath, Magma, Macaulay2, or
+independent C++) remains the top external milestone.
+
+Logged self-corrections. The protocol repeatedly caught its author: a fabricated q = 7 point
+count in an early draft (retracted; the verified value is #Xperm (F7 ) = 56,440,225); a “non-Tate” over-
+claim (retracted to non-polynomiality); a BRIGADE “isolated q = 23” claim (an overflow artifact;
+on a stable robust z-score it fires zero); a third-party finite-field rank-routine inconsistency (exposed
+by replication); a global-vs-pointwise conflation on H2 ; and the (s2 − s + 1) over-extrapolation above.
+Documenting where a pattern fails is part of the method.
+
+
+15     The complete dataset
+Every numerical claim derives from the archived dataset, generated by the torus-reduced engine
+and validated by the four-way protocol (brute force q ≤ 11; the determinant identity at every field;
+a GL4 identity; characteristic 2). The determinant column equals Theorem 1 at every row.
+
+
+             q                #Xperm                    H1                     H2                      H3
+             3                   51,249               3,872                  3,312                     768
+             5                3,697,745              98,016                186,624                 153,600
+             7               56,440,225             760,752              2,064,528               3,359,232
+             9              422,480,097           3,482,240             11,538,432              30,081,024
+            11            2,070,712,721          11,464,800             45,090,000             165,000,000
+            13            7,718,930,353          31,091,040            133,062,912             671,846,400
+            17           65,058,603,713         154,010,112            831,062,016           6,096,420,864
+            19          157,707,344,305         298,924,992          1,792,255,248          15,101,427,456
+            23          710,945,419,361         933,955,440          6,217,388,496          71,831,322,816
+            25        1,384,899,141,025       1,535,677,056         11,230,285,824         140,938,444,800
+            27        2,520,916,620,561       2,442,285,248         17,434,091,376         264,336,853,248
+            29        4,453,815,867,761       3,722,524,512         29,125,474,560         470,152,833,024
+            31        7,519,924,661,761       5,542,117,200         44,330,490,000         807,148,800,000
+            37       30,755,993,604,049      15,935,800,032        149,850,300,672       3,358,775,144,448
+            41       69,296,015,210,081      29,418,460,800        294,935,040,000       7,683,072,000,000
+            43      100,995,370,196,113      39,100,047,840        403,079,764,752      11,276,039,496,960
+            81   15,527,819,405,735,361   1,727,315,571,200     29,226,147,840,000   1,823,440,896,000,000
+
+
+
+
+H0 equals 15q 3 − 27q 2 + 18q − 5 (Theorem 5) at every row;
+                                                                         P
+                                                                            s Hs equals the degree-8 polynomial
+of Theorem 6 at every row.
+
+
+16     Consolidated status ledger
+
+  Result                                                      Level                       Scope
+  Determinant count; single-pair lemma; deep stra-            Theorem                     as stated
+  tum H0 ; sum law; open-cell reduction; inversion
+  symmetry; M1 symmetry
+  Non-polynomiality of #Xperm                                 Theorem                     odd prime powers
+  H0 boundary term; Representation Theorem                    Theorem (candidate)         pending review
+
+
+                                                         9
+  Result                                                 Level                    Scope
+  Dominant cell counts; one-entry mechanism; minor-      Derived Proposition      symbolic / q ≤ 17
+  atlas trichotomy; (ek , U ) always rank 2
+  M5, M5.0, M5.1 exclusions                              Prop. (conditional TS)   TS fields
+  χ-nonvanishing; torus divisibility; sum-law polyno-    Verified computational   8–17 fields
+  mial form
+  Distributional Blindness; Pure-Transfer Law;           Verified computational   12 fields
+  B(q) = 3q(q − 1)4
+  33/7 core; threshold; H3 carrier; b2 = b3 necessary    Verified computational   12 fields
+  Cell-wise conservation; census invariance; set-wise    Verified computational   3 / 5 / 2 fields
+  rigidity
+  N1 = 3q(q + 1); N2 = 3q(q − 1); N2 (1) = 6q(q − 1)     Empirical Conjecture     prosp. validated, 5 fields
+  General census invariance; no non-family migration;    Open                     —
+  C(q) > 0; q=23 sign-lock; M5.2(b) rank-4 gate;
+  M5.3
+  Complexity connection                                  Open (contingent)        barriers stand
+
+
+
+
+17     Open problems
+1. Prove no non-family pair migrates, completing the permanent-excess theorem and B(q) =
+   3q(q − 1)4 .
+2. Prove census invariance: the point counts of the rank strata of Λs are s-independent on the
+   generic smooth locus. Hypothetical approaches: PGL3 × PGL3 orbit classification; comparison of
+   determinantal ideals (Gröbner bases, Hilbert series); syzygy identification; flatness of the family
+   of determinantal schemes—set-wise rigidity makes flatness the most natural target.
+3. Permanent-fiber positivity C(q) > 0 (non-polynomial; (q − 1)5 -divisible).
+4. The singular fibers as a boundary problem; derive the ambient discriminant from the atlas.
+5. The signed-combination core M5.2(b) at the rank-4 gate, where computation runs out.
+6. An intrinsic characterization of the universal 33-set; the sufficient blindness condition; the q = 23
+   H3 sign-lock.
+7. Independent replication on a separate software stack; external review of the candidate proofs
+   (Theorems 5 sub-checks, 9) and the χ-obstruction; the stratum-polynomiality lemma closing
+   (q − 1)5 | E.
+8. The zeta/non-Tate question for the wild strata (needs a longer Frobenius tower).
+
+M5.3 proceeds only after items 1–3.
+
+
+Discussion
+The arc of this program bent from enumeration toward algebra. The permanent’s total locus is
+polynomial-count, yet its rank stratification is wild and cancels exactly on summation; the wildness,
+tracked through a one-parameter deformation, concentrates in a two-sided distributional signal that
+three coarse invariants cannot see. The open-cell H1 problem was then compressed—by a theorem,
+not an approximation—into the rank census of a single explicit 7 × 3 bilinear family Λs (U, V );
+
+                                                    10
+the census was validated prospectively on virgin fields; the permanent fiber’s exceptionality was
+traced to a single entry (s2 − 1)u0 u1 ; and the family’s minor atlas exhibits the deformation’s three
+degenerations in one object, aligned with the proved ambient discriminant. What remains is stated
+precisely, at its honest level. The central open problem—why the determinantal rank strata of
+Λs are s-independent on the smooth locus—is a question of determinantal geometry, deformation
+theory, and commutative algebra, not of further enumeration.
+No statement in this paper bears on the separation of complexity classes. The EGKS,
+BIP, and Razborov–Rudich barriers stand.
+
+
+Data and code availability
+All numerical claims derive from one archived dataset (n4 arithmetic data.json) and the fol-
+lowing self-testing modules: the torus-reduced engines (n4 torus.py, n4 ext.py), the finite-
+field infrastructure (frobenius core.py), the fast spectrum kernel (fast spectrum2.py), the
+independent replication engine (replicate trusted.py), the measurement-only geometry probe
+(geometry probe.py), the versioned prediction registry (prediction registry.py), the observa-
+tory loop (observatory.py, with append-only observations.jsonl), and the symbolic minor atlas
+(lambda minor atlas.txt). Each engine self-validates (brute-force agreement, the determinant
+identity, field axioms) before producing data.
+
+
+
+
+                                                 11
+

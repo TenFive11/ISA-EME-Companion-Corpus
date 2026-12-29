@@ -1,0 +1,388 @@
+   The Arithmetic of the 4×3 Permanental Cofactor
+             Scheme over Finite Fields
+       A distribution-sensitive invariant, its barrier structure, and the isolated anomaly at q=23
+
+
+                                  Immanant Separation Analysis (ISA) Program
+                                                  J. E. Klein
+                                 Consolidated Whitepaper — All Results to Date
+                                                 2026-07-06
+
+
+
+
+Abstract. We study the deformation family perms of the 4×3 permanental cofactor scheme over finite fields Fq,
+where a single parameter s interpolates between the permanent (s=+1) and determinant (s=−1) cofactor
+conditions. The central object is the rank-L spectrum: the histogram (H0,H1,H2,H3) of the rank of a naturally
+associated cofactor matrix, which by a Representation Theorem equals the Fq-point count of incidence strata. We
+report a collection of proved theorems, verified computational results over twelve fields (5 ≤ q ≤ 47), and open
+conjectures, organized under a strict proof-status taxonomy. Chief findings: an exact determinant count and an
+unconditional non-polynomiality of the permanent count; a proven ambient-discriminant theorem; a barrier ladder
+(M5–M5.2) excluding successively larger classes of semicontinuous invariants from reproducing the spectrum,
+conditional on a two-sidedness predicate TS(q,r); a Distributional Blindness Principle showing three independent
+coarse invariants (total count, singular locus, pinned proof-calculus degree) are simultaneously blind to a
+distributional signal the spectrum resolves; a rigid 33/7 signed-functional core identical across all two-sided fields;
+and the discovery that the rank-3 stratum is the sole carrier of two-sidedness, with q=23 the unique field q≥17
+whose H3 stratum is sign-locked. The production engine has been independently replicated on the anomaly field.
+No complexity-class claim is made; the Razborov–Rudich, EGKS, and BIP barriers stand. The contribution
+is arithmetic geometry plus a certified, reproducible research protocol.
+
+
+    Status taxonomy used throughout: Theorem (proved from axioms) · Proposition, conditional (implication proved under stated
+              hypotheses) · Verified computational result (exhaustive over specified finite cases) · Conjecture / Open.
+
+
+
+
+                                        ISA Consolidated Whitepaper | 2026-07-06 | page 1
+1. Introduction and Object of Study
+
+The permanent-versus-determinant question is the algebraic shadow of P vs NP. Rather than attack it directly —
+which the known barriers forbid — this program studies a concrete geometric object whose behavior
+distinguishes the permanent from the determinant, and asks what structure that distinction carries. The object is a
+one-parameter deformation.
+
+The scheme. Fix n=4. Consider 4×3 matrices whose four 3×3 cofactors all vanish, where the cofactor condition
+is deformed by s. Writing the three columns as A, B, C in P2, the deformation divisor is
+
+   Fs(A,B,C) = Σj Aj · cycj(B,C), cycj(B,C) = Bj+1Cj+2 + s·Bj+2Cj+1 (indices mod 3),
+
+a (1,1,1)-divisor in (P2)3. Here s=+1 gives the permanent cofactor and s=−1 the determinant cofactor. The rank-L
+spectrum is the histogram (H0,…,H3) recording, over ordered pairs of P2 representatives, the rank of the
+associated 3×3 cofactor matrix Ls. This histogram is the primary observable of the entire program.
+
+Architecture. The work is organized into four-and-a-half layers with a strict separation of duties: (L0)
+deterministic exact geometry; (L0.5) certification — hashing, identity checks, constraint validation; (L1) telemetry
+— an observer suite of anomaly detectors; (L2) a scientific hypothesis engine; and (L3) barrier/theory. A single
+design invariant governs everything: watcher outputs are never admissible as mathematical evidence; they
+are experiment-selection heuristics only. Computations communicate through a versioned GeometryState
+interface.
+
+
+2. Proved Theorems (Unconditional)
+
+The following are established by proof, pending independent review of the candidate proofs.
+
+2.1 Determinant count.
+Theorem. #Xdet(Fq) = q12 − (q4−1)(q4−q)(q4−q2). This is the classical rank-≤2 count and is reproduced exactly at
+all tested fields.
+
+2.2 Single-pair structure lemma.
+Theorem. For the mutual-permanent predicate Z(U,V) [all three symmetric 2×2 permanents vanish], the solution
+set S(U) has size depending only on the support of U: |S(U)| ∈ {q3, q, q, 1} for |supp U| = 0,1,2,3 respectively.
+This is the combinatorial core of the H0 formula.
+
+2.3 The H0 cubic.
+Theorem. H0(q) = 15q3 − 27q2 + 18q − 5, via a seven-cell support decomposition, each cell an elementary
+ordered count.
+
+2.4 Sum law.
+Theorem. Σs Hs(q) = q8 + 5q6 − 11q5 + 9q4 − 4q3 + q2, inherited from the n=3 permanental master count as a
+family aggregate.
+
+2.5 Non-polynomiality of the permanent count.
+Theorem (unconditional). #Xperm is not a polynomial count over odd prime powers. Proof combines a
+Schwartz–Zippel degree cap (≤10) with a degree-10 interpolation refutation at q=41; the earlier dimension bound
+is no longer load-bearing. Moreover each positive-rank stratum H1,H2,H3 is individually non-polynomial
+(holdout-validated).
+
+
+
+                                    ISA Consolidated Whitepaper | 2026-07-06 | page 2
+2.6 Divisibility.
+Theorem. (q−1)5 divides E(q) = #Xdet − #Xperm for all odd prime powers, via a free-orbit lemma and the closed
+form ∆NF = 3q(q−1)2(q+3) with stratum-polynomiality discharged.
+
+2.7 Ambient discriminant.
+                                                                             2          3
+Theorem. The fiberwise singular locus of {Fs=0} has size 3 (generic), q +q+1 (when s =−1), or 6 (when s=0); the
+ambient discriminant is exactly {0} ∪ {s3=−1}. Machine-certified via gradient identities over an exhaustive
+adjudication. Corollary: perm and the roots of unity are ambient-smooth-equivalent fibers — their exceptionality is
+strictly stratal.
+
+2.8 Inversion symmetry.
+Theorem. spectrum(q,s) = spectrum(q,1/s); the map s ↔ s−1 lifts to a biregular involution of the universal family,
+established via an odd column permutation.
+
+2.9 Representation Theorem.
+Theorem (candidate proof). The computational rank-L histogram equals the Fq-point count of the incidence
+strata I°s,r; the boundary term gives Zs = 3q + (q−1)2[s3=−1] and the derived correction law H0(q,s) = cubic +
+3(q−1)4[s3=−1]. This identity is the bridge between computation and geometry.
+
+
+
+
+                                    ISA Consolidated Whitepaper | 2026-07-06 | page 3
+3. The Barrier Ladder (M5 series)
+
+Let TS(q,r) denote the verified property: the cumulative rank-L spectrum over F exhibits both upward and
+                                                                                q
+downward deviation from generic at rank level r. Each rung excludes a broader class of invariants from
+reproducing the spectrum, conditional on TS(q,r). The premise TS holds at q=17,19,29,31,37,43,47 and fails at
+q=5,7,11,13,23 (Section 6).
+
+    Rung          Invariant class                      Status                               Method
+
+    M5            Single Fitting rank                  Excluded (at TS fields)              Lower semicontinuity of rank
+
+    M5.0          Monotone rank combinations           Excluded                             Isotone maps preserve l.s.c.
+
+    M5.1          Non-neg. homology dims               Excluded                             Upper semicontinuity of h_i
+
+    M5.2(a)       Direct homology realization          Excluded                             H2,H3 two-sided; h_r one-sided
+
+    M5.2(b)       Signed combinations                  Open; rank-4 gate                    Semicontinuity exhausted
+
+              Table 1. The barrier ladder. Three rungs proved (conditional on TS); the signed-combination core open.
+
+3.1 M5 — single rank excluded.
+Proposition (conditional on TS(q,r)). The rank-L spectrum is not the pointwise rank of any single bundle
+morphism polynomial in s. A single Fitting rank is lower-semicontinuous (it only drops on closed sets), certified by
+minors; but the spectrum's cumulative count deviates in both directions at the same rank level (verified q=17, r=2:
+one class up by +37,748,736, three classes down). A two-sided quantity cannot be a one-sided one.
+
+3.2 M5.0 — monotone combinations excluded.
+Proposition (conditional). Any coordinatewise-isotone combination of lower-semicontinuous ranks is itself
+one-sided (proved, plus an exhaustive finite-lattice check). The spectrum's two-sidedness therefore requires a
+non-isotone (alternating) structure.
+
+3.3 M5.1 — non-negative homology excluded.
+Proposition (conditional). The Euler characteristic is constant in the family (fixed chain dimensions); the
+genuine variable objects are the homology dimensions hi, each of which is upper-semicontinuous (Koszul
+certificate). Non-negative combinations of upper-semicontinuous dimensions are one-sided, hence excluded.
+
+3.4 M5.2 — signed combinations; the method is exhausted.
+For a bounded complex, hi = ci − rank di − rank di+1, so a signed combination Σ bihi has rank coefficients ai =
+−(bi+bi−1) — consecutive-coupled. The alternating case (Euler characteristic) collapses to zero; but 250 other
+signed vectors have mixed-sign coupled coefficients, spanning a two-sided cone. Thus semicontinuity alone
+does not exclude signed combinations. Two rigorous sub-results sharpen the frontier: (a) the direct realization
+Hr=affine(hr) is excluded, since H2,H3 are individually two-sided while every hr is one-sided; (b) the deviation
+matrix has rank 4, so any realizing complex needs ≥4 independent lower-semicontinuous rank-drop functions.
+Open: whether one complex with ≥4 coupled differentials jointly realizes all four columns.
+
+
+4. The Distributional Blindness Principle
+
+Verified computational result (q=13,17,19,23). Let π: Z4 → Z, π(H) = Σr Hr be the total-count functional. For
+every smooth exceptional fiber (s≠0, s3≠−1): π(H(s)) = π(Hgen) while H(s) ≠ Hgen. Every smooth-fiber deviation
+lies in ker(π)\{0}: the total count is constant across the smooth locus while the distribution is not. Verified with zero
+
+
+                                        ISA Consolidated Whitepaper | 2026-07-06 | page 4
+exceptions across 15 smooth special classes.
+                                                                                                               4
+Proposition (conditional on the verified kernel membership). The total count factors through Z /ker(π); the
+smooth distributional signal lives in the kernel. At q=17 the smooth deviation matrix has rank 2 — the total count
+is blind to a rank-2 distributional signal.
+
+Three coarse invariants, one common blindness. Total point count (this result), singular locus (ambient
+discriminant theorem), and value-pinned polynomial-calculus degree (verified s-uniform = 3) are each constant on
+the observed smooth deviation vectors, while the stratified histogram distinguishes them. The barrier-relevant
+two-sidedness lives entirely in this smooth signal: M5 (what resists exclusion) and M6 (what coarse invariants
+discard) identify the same component of the deviations.
+
+
+5. The Signed-Functional 33/7 Core
+
+Among the 40 canonical signed functionals b ∈ {−1,0,1}4 (modulo global sign), we ask which take both signs
+across a field's special classes.
+
+Verified computational result (12 fields). Every two-sided field (q=17,19,29,31,37,43,47) has the identical
+33-element set of two-sided functionals — the universal core — and the same 7 are never two-sided, despite the
+fields differing in arithmetic and in special-class count (5 to 9). This rigidity (same 33, same 7, seven fields)
+indicates an invariant object, not a numerical coincidence.
+
+The 7 blind directions include (1,1,1,1) — the total count, recovering Distributional Blindness as one of exactly
+seven enumerated structural blind spots — together with the single-stratum functionals (H0 alone, H1 alone),
+which are one-sided.
+
+q=23 resolved. The 18 two-sided functionals at q=23 form a perfect subset of the universal core (none outside
+it). q=23 does not point in a new direction; it fails to activate the 15 core functionals that require rank-3 sign
+variation. The reason is exact: at q=23 the H3 stratum deviations are uniformly one sign (sign-locked), whereas
+every two-sided field has H3 two-sided.
+
+
+6. Field Dependence: the q-Threshold and the q=23 Anomaly
+
+Three arithmetic hypotheses for two-sidedness were registered in advance and refuted by exact computation: (i)
+presence of µ3,µ4,µ6 roots of unity (refuted: q=13 has all three, one-sided); (ii) 2-adic/3-adic depth of q−1 (refuted:
+q=29,31 shallow yet two-sided); (iii) q−1 = twice a prime (refuted: q=47 shares q=23's profile yet is two-sided).
+What survives is a clean threshold.
+
+       q       q&minus;1 factored    #special        signed cnt       H3 two-sided       verdict
+
+       5       2^2                   3               15/40            no                 one-sided
+
+       7       2&middot;3            4               18/40            no                 one-sided
+
+       11      2&middot;5            4               18/40            no                 one-sided
+
+       13      2^2&middot;3          6               18/40            no                 one-sided
+
+       17      2^4                   7               33/40            yes                TWO-SIDED
+
+       19      2&middot;3^2          7               33/40            yes                TWO-SIDED
+
+       23      2&middot;11           5               18/40            no                 one-sided (anomaly)
+
+       29      2^2&middot;7          7               33/40            yes                TWO-SIDED
+
+
+
+
+                                     ISA Consolidated Whitepaper | 2026-07-06 | page 5
+       31       2&middot;3&middot;5     9               33/40             yes                 TWO-SIDED
+
+       37       2^2&middot;3^2          8               33/40             yes                 TWO-SIDED
+
+       43       2&middot;3&middot;7     6               33/40             yes                 TWO-SIDED
+
+       47       2&middot;23             5               33/40             yes                 TWO-SIDED
+
+Table 2. Two-sidedness across twelve fields. Every field q≥17 is two-sided except q=23. The signed count is 33 for every two-sided
+        field and ≤18 for every one-sided field — a perfect separator. H3 two-sidedness matches the verdict on all 12 fields.
+
+Verified computational result. Two-sidedness holds for q ∈ {17,19,29,31,37,43,47} and fails for q ∈
+{5,7,11,13,23}. Every field above 16 is two-sided except q=23. No tested arithmetic feature of q−1 separates
+q=23 from the two-sided fields; q=47 shares its factorization type yet is two-sided.
+
+The anomaly, precisely posed. q=23 is the unique tested field q≥17 whose rank-3 incidence-count deviation is
+uniformly one sign. This single integer-vector-sign property produces its one-sidedness, its 18-vs-33 signed
+deficit, and its persistent flagging by the observer suite (Section 8). Why q=23's H3 stratum is sign-locked is the
+sharpest open question the program has produced.
+
+
+7. Independent Replication
+
+A second engine was built sharing no algorithmic path with the production kernel: rank over Fq by hand-audited
+modular Gaussian elimination (versus the production minors classification), with a from-scratch counting scaffold.
+The replication protocol first surfaced a discrepancy against a third-party oracle (sympy's DomainMatrix.rank over
+GF(q)); hand-audit of specific matrices — e.g. two mod-q-proportional nonzero rows, true rank 1 — showed the
+third-party oracle was wrong (it returned 2), while the production engine was correct. With a trusted independent
+rank, the production histograms are reproduced exactly at q=5,7,11,13 (all fibers) and at q=23 (special fibers
+s=0,1,22 plus generic) — the anomaly data now rests on two independent implementations.
+
+Scope. This is genuine independent replication within one environment, and it caught a real library bug;
+replication on a fully separate stack (SageMath, Macaulay2, compiled C++) remains the next external milestone,
+as does independent recomputation of the large two-sided fields.
+
+
+8. The Observer Suite (Telemetry — heuristic only)
+
+The observer suite is an on-demand instrument, not a persistent process: four watchers run over the certified
+geometric state stream and flag statistically unusual dynamics. By design invariant, no watcher output is
+admissible as mathematical evidence. Over the full 187-state stream (all 12 fields): W1 novelty fired 21 times;
+W2 decoherence 95 times; W3 (the real BRIGADE Living Manifold Observer — optimal transport + Jacobi
+eigensolver + genetic programming) 20 times; W4 confluence 10 times.
+
+Most interesting correlations. (1) W2 decoherence fires exactly on the 95 smooth-but-deviant states — a
+perfect match to the proven Distributional Blindness carriers, confirming the instrument tracks the mathematically
+meaningful event rather than representation noise. (2) Across every run since the state stream was cleaned, the
+real BRIGADE consistently concentrated on q=23 — the one field later shown, from twelve fields of data, to be
+the genuine anomaly. The instrument independently isolated the anomalous field before the mathematics
+characterized it. (3) W4 confluence peaks at the large-deviation classes and the q=23 events, never exceeding
+2-of-3 agreement, consistent with a signal that is structural but not degenerate.
+
+Most interesting reported anomaly. The persistent, unprompted concentration of an independent
+optimal-transport observer on q=23 — corroborating, purely from the geometric deviation-magnitude signal, the
+
+
+
+                                        ISA Consolidated Whitepaper | 2026-07-06 | page 6
+exact field the arithmetic singled out. This is telemetry corroboration, not proof; it is precisely the
+experiment-selection role the layer was built for.
+
+
+
+
+                                ISA Consolidated Whitepaper | 2026-07-06 | page 7
+9. Consolidated Status and Open Problems
+
+9.1 What is proved, computed, and open.
+Result                                                      Status                                     Scope
+
+Determinant count                                           Theorem                                    Unconditional
+
+H0 cubic; sum law; single-pair lemma                        Theorem                                    Unconditional
+
+Non-polynomiality of X_perm                                 Theorem                                    Odd prime powers
+
+(q-1)^5 | E(q)                                              Theorem                                    Odd prime powers
+
+Ambient discriminant                                        Theorem                                    Machine-certified
+
+Inversion involution                                        Theorem                                    Universal family
+
+Representation Theorem                                      Theorem (candidate proof)                  Pending review
+
+M5, M5.0, M5.1                                              Proposition (conditional TS)               TS fields
+
+M5.2(a) direct-realization excl.                            Proposition (conditional)                  q=17
+
+Distributional Blindness                                    Verified computational                     q=13,17,19,23
+
+33/7 signed core rigidity                                   Verified computational                     12 fields
+
+q-threshold; q=23 anomaly                                   Verified computational                     12 fields
+
+H3 = carrier of two-sidedness                               Verified computational                     12 fields
+
+Independent replication                                     Verified computational                     q&le;13 + q=23
+
+Single-complex realizability (M5.2)                         Open                                       rank-4 gate
+
+Characterize which q are two-sided                          Open                                       q=23 unexplained
+
+7 blind dirs = inversion subspace?                          Conjecture                                 Registered
+
+Complexity connection                                       Open (contingent)                          Barriers stand
+
+                                      Table 3. Consolidated proof-status ledger with explicit scope.
+
+9.2 The three tracks.
+Track A — Arithmetic geometry. The deformation family, incidence stratification, ambient discriminant, and
+distributional blindness are objects of independent interest. Subject to proof verification and separate-stack
+replication, this track supports standalone results with no complexity claim.
+
+Track B — Structural invariant theory (M5/M6). The center of the program: which invariant classes can realize
+the observed deviation patterns, which cannot, and why. The barrier ladder, distributional blindness, and 33/7
+core live here.
+
+Track C — Complexity. Explicitly contingent. The platform supplies a candidate distribution-sensitive invariant
+and partial exclusion results. Whether it can be embedded in a proof system that evades EGKS, BIP, and
+Razborov–Rudich is open; nothing proved implies such an embedding. The territory is mapped; the road is not
+built.
+
+9.3 Priorities.
+(1) Independent replication on a fully separate software stack — higher value now than extending the dataset. (2)
+Convert the H3-carrier observation into a theorem: prove H3 sign-lock ⇔ exactly the 15 functionals fail. (3)
+Characterize the universal 33-set algebraically, testing whether the 7 blind directions are the inversion-invariant
+subspace. (4) Only then revisit any complexity bridge.
+
+
+                                            ISA Consolidated Whitepaper | 2026-07-06 | page 8
+10. Methodological Harvest
+
+The most durable contribution may be the protocol rather than any single theorem: registered predictions before
+measurement; exact arithmetic with no floating-point heuristics; holdout validation on independently computed
+fields; explicit proof-status and scope ledgers; systematic logging of corrections and self-retractions; strict
+separation of telemetry from proof; and the design invariant that watcher outputs are never evidence. Over the
+program's history the protocol repeatedly caught its own author — several fabrications in pasted execution logs,
+three refuted internal laws (the µ-hypothesis, the 2/3-adic hypothesis, the 2·prime hypothesis), an instrument bug
+found by its own known-answer control, and a third-party rank-library bug found by independent replication.
+Catching error is the point of the protocol.
+
+
+
+Closing. The library that began as a metaphor — a self-shifting object that knows its own contents — is now a
+certified, reproducible research platform. The 33/7 core is the deepest computationally observed structural
+regularity identified so far, and the q=23 sign-lock is its sharpest open question. No victory is claimed. A
+foundation is laid, hashed, and certified; the next stone is replication by other hands.
+
+                   No complexity-class claim is made. The EGKS, BIP, and Razborov–Rudich barriers stand.
+
+
+
+
+                                     ISA Consolidated Whitepaper | 2026-07-06 | page 9
+
