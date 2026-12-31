@@ -53,6 +53,8 @@ The PDF and PNG originals are binary files, so they are not stored in this repos
 
 The PayPal pay link above is the way to buy. Buyers must enter their legal company name at checkout. Checkout accepts PayPal, Venmo, Apple Pay, and debit or credit cards. Prices may rise with demand; the price at checkout applies.
 
+At checkout, select ISA-EME-Companion-Corpus under Repo.
+
 For yearly maintenance fees and yearly revenue royalties, a PayPal invoice is issued automatically by **Triple Dog Dare LLC DBA thunk inc.** Licensing and payment are fully automated, with no negotiation and no calls.
 
 Questions: joshua.endsley.klein@gmail.com (replies not guaranteed)
